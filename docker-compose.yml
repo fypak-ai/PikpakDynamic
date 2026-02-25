@@ -1,0 +1,7 @@
+services:
+  pikpak-dynamic:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    environment:
+      - FETCHER_MODE=${FETCHER_MODE:-stealth}
