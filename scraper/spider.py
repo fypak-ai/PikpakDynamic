@@ -5,20 +5,20 @@ import asyncio
 import logging
 from typing import AsyncGenerator
 
-from scrapling.fetchers import PlayWrightFetcher
+from scrapling.fetchers import DynamicFetcher
 
 logger = logging.getLogger(__name__)
 
 
 class PikpakSpider:
-    """Spider assíncrono: recebe URLs, extrai magnet/ed2k links e retorna."""
+    """Spider assincrono: recebe URLs, extrai magnet/ed2k links e retorna."""
 
     MAGNET_CSS = 'a[href^="magnet:"]'
     ED2K_CSS   = 'a[href^="ed2k://"]'
 
     def __init__(self, concurrency: int = 3):
         self.concurrency = concurrency
-        self._fetcher = PlayWrightFetcher(auto_match=True)
+        self._fetcher = DynamicFetcher(auto_match=True)
         self._sem = asyncio.Semaphore(concurrency)
 
     async def scrape(self, urls: list[str]) -> AsyncGenerator[dict, None]:
